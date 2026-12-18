@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffefa">
+<title>Cooking | Ari Sline</title>
+<meta name="description" content="A gallery of dishes I've cooked, from fusion experiments to my own takes on classics.">
+<link rel="stylesheet" href="styles.css">
+<style>
+:root { --ink:#17191c; --ink2:#53565a; --line:#deddd6; --plane:#f2f0e8; --accent:#1d344c; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Calibri,"Segoe UI",sans-serif; color:var(--ink); background:#fffefa; line-height:1.6; }
+main { width:100%; max-width:1100px; margin:0 auto; padding:32px 0 64px; }
+.kicker { font-size:9px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--ink2); margin:0; }
+h1 { font-size:clamp(38px,5vw,64px); font-weight:500; line-height:1.04; letter-spacing:-.045em; margin:.35em 0 .4em; }
+.intro { max-width:720px; font-size:16px; }
+.intro p { margin:0 0 1em; }
+blockquote { margin:24px 0 0; padding:14px 18px; border-left:3px solid var(--accent); background:var(--plane); border-radius:0 8px 8px 0; font-size:1.1rem; font-style:italic; }
+.gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px; margin-top:40px; }
+figure { margin:0; background:var(--plane); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+figure img { width:100%; aspect-ratio:4/5; object-fit:cover; display:block; background:var(--plane); }
+figcaption { padding:12px 14px 16px; }
+figcaption h2 { font-size:20px; font-weight:500; letter-spacing:-.025em; margin:0 0 4px; line-height:1.3; }
+figcaption p { margin:0; font-size:.9rem; color:#414448; }
+.tag { display:inline-block; font-size:.75rem; font-weight:600; color:var(--accent); background:#e7e8e5; border-radius:999px; padding:2px 10px; margin-bottom:6px; }
+.note { margin-top:40px; font-size:.85rem; color:var(--ink2); border-top:1px solid var(--line); padding-top:16px; }
+@media (max-width:760px) { main { padding:24px 0 48px; } h1 { font-size:clamp(34px,9vw,48px); } .gallery { gap:16px; } }
+</style>
+</head>
+<body>
+<div class="page-shell">
+<header class="site-header">
+  <a class="wordmark" href="index.html" aria-label="Portfolio home">
+    <span class="wordmark-mark" aria-hidden="true">A</span>
+    <span>PERSONAL PORTFOLIO</span>
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="about.html">About me</a>
+    <a href="work.html" aria-current="page">Selected work</a>
+  </nav>
+</header>
+<main>
+<p class="kicker">Personal work · Cooking</p>
+<h1>Cooking</h1>
+<div class="intro">
+  <p>I love to eat, to cook and to explore the food of other cultures. I like to start from a dish I know and make it my own, whether that means reworking a recipe, combining ideas from different cuisines or creating something new. Some of the cooking I'm proudest of comes from fusion recipes I created myself, marked below.</p>
+  <p>Below are twelve dishes I've cooked, from Italian-style pastas to Mexican street tacos and pan-fried potstickers.</p>
+  <blockquote>To me, cooking is a form of expression, an artwork and a leap of faith. A plate can say things I could never put into words.</blockquote>
+</div>
+
+<section class="gallery" aria-label="Dishes I've cooked">
+  <figure>
+    <img src="assets/cooking/bolognese-with-pesto.jpg" alt="Bowl of rotini in Bolognese sauce topped with spoonfuls of pesto, shredded parmesan and a red sauce drizzle" loading="lazy">
+    <figcaption><span class="tag">My own fusion recipe</span><h2>Bolognese with Pesto</h2><p>My own fusion: a rich Bolognese over rotini, layered with spoonfuls of pesto and shredded parmesan for a bright, herby contrast.</p></figcaption>
+  </figure>
+  <figure>
+    <img src="assets/cooking/chicken-orzo-mozzarella-pearls.jpg" alt="Creamy orzo with chicken, spinach and mushrooms, topped with mozzarella pearls, parsley and red pepper flakes" loading="lazy">
+    <figcaption><span class="tag">My own fusion recipe</span><h2>Chicken Orzo with Mozzarella Pearls</h2><p>My own fusion: creamy orzo with chicken, spinach and mushrooms, topped with fresh mozzarella pearls, parsley and red pepper flakes.</p></figcaption>
+  </figure>
+  <figure>
+    <img src="assets/cooking/spicy-chicken-alfredo.jpg" alt="Bowl of fettuccine Alfredo with seared chicken pieces, red pepper flakes and parsley" loading="lazy">
+    <figcaption><span class="tag">My own fusion recipe</span><h2>Spicy Chicken Alfredo</h2><p>My own fusion: fettuccine in a creamy Alfredo sauce with seared chicken, with red pepper flakes for heat.</p></figcaption>
+  </figure>
+  <figure>
+    <img src="assets/cooking/spicy-chicken-strozzapreti.jpg" alt="Bowl of strozzapreti pasta with chicken, covered in grated parmesan, red pepper flakes and parsley" loading="lazy">
+    <figcaption><span class="tag">My own fusion recipe</span><h2>Spicy Chicken Strozzapreti</h2><p>My own fusion: strozzapreti pasta and chicken in a creamy sauce, finished with grated parmesan, a heavy hand of red pepper flakes and parsley.</p></figcaption>
+  </figure>
+  <figure>
+    <img src="assets/cooking/roasted-rosemary-chicken-thighs.jpg" alt="Sheet pan of golden roasted chicken thighs over halved yellow potatoes, topped with rosemary, grated cheese and red pepper flakes" loading="lazy">
+    <figcaption><h2>Roasted Rosemary Chicken Thighs over Yellow Potatoes</h2><p>A sheet-pan dinner of crisp-skinned chicken thighs roasted on yellow potatoes, finished with rosemary, grated cheese and red pepper flakes.</p></figcaption>
+  </figure>
+  <figure>
+    <img src="assets/cooking/spicy-garlic-shrimp-pasta-crostini.jpg" alt="Thin spaghetti with shrimp, garlic, parsley and chili flakes, served with toasted bread slices" loading="lazy">
+    <figcaption><h2>Spicy Garlic Shrimp Pasta with Crostini</h2><p>Thin pasta tossed with shrimp, garlic, parsley and chili flakes, served with toasted crostini on the side.</p></figcaption>
+  </figure>
+  <figure>
+    <img src="assets/cooking/steak-tacos-rice-beans.jpg" alt="Steak tacos on corn tortillas with onion, cilantro, cheese, salsa and lime, next to rice and refried beans with melted cheese" loading="lazy">
+    <figcaption><h2>Steak Tacos with Rice and Beans</h2><p>Seared steak on corn tortillas with onion, cilantro, cheese, salsa and lime, served with seasoned rice and refried beans topped with melted cheese.</p></figcaption>
+  </figure>
+  <figure>
+    <img src="assets/cooking/chicken-vegetable-potstickers.jpg" alt="Plate of pan-fried potstickers with browned bottoms, sesame seeds and seasoning, with chopsticks" loading="lazy">
+    <figcaption><h2>Vegetable and Chicken Potstickers</h2><p>Pan-fried dumplings filled with chicken and vegetables, crisped on the bottom and finished with sesame seeds and a dusting of spice.</p></figcaption>
+  </figure>
+  <figure>
+    <img src="assets/cooking/shrimp-spinach-pasta.jpg" alt="Container of rotini with shrimp, wilted spinach and sun-dried tomatoes" loading="lazy">
+    <figcaption><h2>Shrimp and Spinach Pasta</h2><p>Rotini with shrimp, wilted spinach and sun-dried tomatoes.</p></figcaption>
+  </figure>
+  <figure>
+    <img src="assets/cooking/garlic-salmon-bites-dirty-rice.jpg" alt="Bowl of seared garlic salmon bites next to a mound of dirty rice, garnished with parsley" loading="lazy">
+    <figcaption><h2>Garlic Salmon Bites with Dirty Rice</h2><p>Seared, garlicky salmon bites with a caramelized crust, served alongside dirty rice.</p></figcaption>
+  </figure>
+  <figure>
+    <img src="assets/cooking/french-bread-pizzas.jpg" alt="Seven French bread pizzas with tomato sauce, melted cheese and pepperoni cooling on wire racks" loading="lazy">
+    <figcaption><h2>French Bread Pizzas</h2><p>Toasted French bread loaves topped with tomato sauce, melted cheese and pepperoni, baked in a batch and cooled on wire racks.</p></figcaption>
+  </figure>
+  <figure>
+    <img src="assets/cooking/fried-chicken-nuggets-fries.jpg" alt="Plate of craggy fried chicken nuggets with skin-on french fries" loading="lazy">
+    <figcaption><h2>Fried Chicken Nuggets with French Fries</h2><p>Crispy, craggy fried chicken nuggets with skin-on fries seasoned with herbs.</p></figcaption>
+  </figure>
+</section>
+
+<p class="note">All dishes cooked and photographed by me.</p>
+</main>
+<footer class="work-footer">
+  <span>YOUR NAME <span class="footer-divider">/</span> PORTFOLIO</span>
+  <span>MADE WITH CURIOSITY <span aria-hidden="true">✳</span></span>
+</footer>
+</div>
+</body>
+</html>
