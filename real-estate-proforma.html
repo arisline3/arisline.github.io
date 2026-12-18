@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail Center Pro Forma and Valuation | Ari Sline</title>
+<meta name="description" content="An 11-year tenant-by-tenant pro forma and DCF valuation of a 200,000 SF grocery-anchored retail center, built in Excel for FIN 445.">
+<link rel="stylesheet" href="styles.css">
+<style>
+:root { --bg:#fffefa; --plane:#f2f0e8; --ink:#17191c; --ink2:#53565a; --line:#deddd6; --s1:#1d344c; --s2:#777a7b; --accent:#1d344c; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Calibri,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+main { max-width:880px; margin:0 auto; padding:32px 0 64px; }
+a { color:var(--accent); }
+.kicker, .eyebrow { font-size:9px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--ink2); margin:0; }
+h1 { font-size:clamp(38px,5vw,64px); line-height:1.04; letter-spacing:-.045em; margin:.35em 0 .4em; font-weight:500; }
+h2 { font-size:25px; line-height:1.2; letter-spacing:-.035em; font-weight:500; margin:2.4em 0 .5em; }
+h3 { font-size:1.05rem; margin:1.6em 0 .4em; }
+.lede { max-width:760px; font-size:16px; color:#414448; }
+.meta { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0; padding:0; list-style:none; }
+.meta li { background:var(--plane); border:1px solid var(--line); border-radius:999px; padding:4px 12px; font-size:.85rem; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin:28px 0 8px; }
+.stat { background:var(--plane); border:1px solid var(--line); border-radius:10px; padding:16px; }
+.stat .v { font-size:1.6rem; font-weight:650; font-variant-numeric:tabular-nums; }
+.stat .l { font-size:.85rem; color:var(--ink2); }
+figure { margin:20px 0; }
+figure svg { width:100%; height:auto; display:block; }
+figcaption { font-size:.85rem; color:var(--ink2); margin-top:6px; }
+.grid { stroke:#e9e7df; stroke-width:1; }
+.divider { stroke:#bbbbbb; stroke-dasharray:4 4; }
+.tick { font-size:12px; fill:var(--ink2); }
+.note { font-size:12px; fill:var(--ink); paint-order:stroke; stroke:var(--bg); stroke-width:4px; }
+.lab { font-size:13px; fill:var(--ink); }
+.bar { fill:var(--s1); } .bar.dip { fill:#777f88; }
+.line { fill:none; stroke-width:2; } .line.s1 { stroke:var(--s1); } .line.s2 { stroke:var(--s2); }
+.dot { stroke:#fff; stroke-width:2; } .dot.s1 { fill:var(--s1); } .dot.s2 { fill:var(--s2); }
+.hit:hover .bar, .hit:hover .dot { opacity:.75; }
+.legend { display:flex; gap:16px; font-size:.85rem; color:var(--ink2); margin-bottom:4px; flex-wrap:wrap; }
+.legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--c); }
+.table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:10px; margin:16px 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; font-variant-numeric:tabular-nums; }
+th, td { padding:7px 10px; text-align:right; white-space:nowrap; border-bottom:1px solid var(--line); }
+thead th { background:var(--plane); font-weight:600; position:sticky; top:0; }
+tbody th, thead th:first-child { text-align:left; font-weight:400; position:sticky; left:0; background:#fff; }
+thead th:first-child { background:var(--plane); color:var(--ink2); }
+tr.strong th, tr.strong td { font-weight:650; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom:none; }
+.scroll-hint { font-size:.8rem; color:var(--ink2); display:none; }
+ul.plain { padding-left:1.2em; }
+.formula { background:var(--plane); border-left:3px solid var(--accent); padding:12px 16px; border-radius:0 8px 8px 0; font-variant-numeric:tabular-nums; }
+.credit { font-size:.85rem; color:var(--ink2); border-top:1px solid var(--line); margin-top:48px; padding-top:16px; }
+@media (max-width:600px) { main { padding:24px 0 48px; } h1 { font-size:clamp(34px,9vw,48px); } .scroll-hint { display:block; } .stat .v { font-size:1.35rem; } }
+</style>
+</head>
+<body>
+<div class="page-shell">
+<header class="site-header">
+  <a class="wordmark" href="index.html" aria-label="Portfolio home">
+    <span class="wordmark-mark" aria-hidden="true">A</span>
+    <span>PERSONAL PORTFOLIO</span>
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="about.html">About me</a>
+    <a href="work.html" aria-current="page">Selected work</a>
+  </nav>
+</header>
+<main>
+<p class="kicker">Real estate finance · Financial modeling</p>
+<h1>Retail Center Pro Forma and Valuation</h1>
+<p class="lede">An 11-year, tenant-by-tenant cash flow model and discounted cash flow valuation of a 200,000-square-foot retail center anchored by Whole Foods, Walgreens and Binny's. I built it in Excel for a real estate investments course, working from the property's actual lease terms.</p>
+<ul class="meta">
+  <li>FIN 445 · Spring 2025</li><li>Individual work</li><li>Excel</li><li>DCF · NOI · Cap rates · Percentage rent</li>
+</ul>
+
+<div class="stats">
+  <div class="stat"><div class="v">$18.81M</div><div class="l">Property value (DCF at 10%)</div></div>
+  <div class="stat"><div class="v">$1.35M</div><div class="l">Year-1 NOI (2025)</div></div>
+  <div class="stat"><div class="v">$26.30M</div><div class="l">Residual value (2035 NOI at a 7% cap)</div></div>
+  <div class="stat"><div class="v">5 tenants</div><div class="l">200,000 SF, modeled lease by lease</div></div>
+</div>
+
+<h2>The assignment</h2>
+<p>The course case gave a fully leased neighborhood retail center and asked what an investor should pay for it today. Instead of applying one growth rate to the whole building, the model forecasts each lease separately: its own rent, escalator, expiration date and vacancy assumption. Those five tenant schedules then roll up into a property-level forecast for 2025 through 2035. The project ran in three parts:</p>
+<ul class="plain">
+  <li><strong>Part A, the forecast:</strong> tenant-by-tenant models and an 11-year property cash flow, including the cost of re-leasing a space whose lease expires.</li>
+  <li><strong>Part B, the valuation:</strong> a residual (sale) value from year-11 NOI and a cap rate, then a 10-year discounted cash flow to arrive at today's value.</li>
+  <li><strong>Part C, percentage rent:</strong> using reported tenant sales to project the percentage rent two tenants owe once sales pass a threshold.</li>
+</ul>
+
+<h2>Rent roll</h2>
+<p class="scroll-hint">Swipe the table sideways to see every column.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Tenant</th><th>Square feet</th><th>2025 base rent / SF</th><th>Annual escalator</th><th>Lease expires</th></tr></thead>
+<tbody><tr><th scope="row">Whole Foods</th><td>80,000</td><td>$5.00</td><td>3.0%</td><td>Dec 2042</td></tr><tr><th scope="row">Walgreens</th><td>40,000</td><td>$5.50</td><td>3.5%</td><td>Dec 2038</td></tr><tr><th scope="row">Binny's</th><td>40,000</td><td>$6.00</td><td>3.5%</td><td>Dec 2038</td></tr><tr><th scope="row">High-end retailer</th><td>20,000</td><td>$20.00</td><td>3.0%</td><td>Dec 2029</td></tr><tr><th scope="row">High-end restaurant</th><td>20,000</td><td>$15.00</td><td>3.0%</td><td>Dec 2031</td></tr></tbody></table></div>
+<p>Tenants also reimburse their share of operating expenses, which start at $8.50 per square foot and grow 3% a year. The two smaller-format tenants carry a 5% vacancy and 2% credit loss allowance; the three anchors carry none.</p>
+
+<h2>Key assumptions</h2>
+<ul class="plain">
+  <li>Market rent and expense growth: 3% per year</li>
+  <li>Management fee: the greater of 2.5% of effective gross income or $50,000</li>
+  <li>Replacement reserve: $0.30 per square foot, growing 3% per year</li>
+  <li>High-end retailer: lease expires at the end of 2029, the space sits vacant for 2030, and a new tenant signs a 10-year lease starting 2031 at the then-market rent of $23.88 per square foot</li>
+  <li>Re-leasing costs in 2031: $15 per square foot in tenant improvements ($300,000) and a 6% leasing commission on the new lease's total base rent ($328,523)</li>
+</ul>
+
+<h2>Net operating income, 2025–2035</h2>
+<figure>
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="noiT">
+<title id="noiT">Net operating income by year, 2025 to 2035</title>
+<line x1="56" x2="708" y1="266.0" y2="266.0" class="grid"/>
+<text x="48" y="270.0" class="tick" text-anchor="end">$0.0M</text>
+<line x1="56" x2="708" y1="204.5" y2="204.5" class="grid"/>
+<text x="48" y="208.5" class="tick" text-anchor="end">$0.5M</text>
+<line x1="56" x2="708" y1="143.0" y2="143.0" class="grid"/>
+<text x="48" y="147.0" class="tick" text-anchor="end">$1.0M</text>
+<line x1="56" x2="708" y1="81.5" y2="81.5" class="grid"/>
+<text x="48" y="85.5" class="tick" text-anchor="end">$1.5M</text>
+<line x1="56" x2="708" y1="20.0" y2="20.0" class="grid"/>
+<text x="48" y="24.0" class="tick" text-anchor="end">$2.0M</text>
+<g class="hit"><rect x="56.0" y="20" width="59.3" height="246" fill="transparent"/><path d="M67.3,266 L67.3,104.3 Q67.3,100.3 71.3,100.3 L100.0,100.3 Q104.0,100.3 104.0,104.3 L104.0,266 Z" class="bar"/><title>2025: NOI $1,347,520</title></g>
+<text x="85.6" y="288" class="tick" text-anchor="middle">2025</text>
+<g class="hit"><rect x="115.3" y="20" width="59.3" height="246" fill="transparent"/><path d="M126.5,266 L126.5,99.0 Q126.5,95.0 130.5,95.0 L159.3,95.0 Q163.3,95.0 163.3,99.0 L163.3,266 Z" class="bar"/><title>2026: NOI $1,390,188</title></g>
+<text x="144.9" y="288" class="tick" text-anchor="middle">2026</text>
+<g class="hit"><rect x="174.5" y="20" width="59.3" height="246" fill="transparent"/><path d="M185.8,266 L185.8,93.6 Q185.8,89.6 189.8,89.6 L218.6,89.6 Q222.6,89.6 222.6,93.6 L222.6,266 Z" class="bar"/><title>2027: NOI $1,434,215</title></g>
+<text x="204.2" y="288" class="tick" text-anchor="middle">2027</text>
+<g class="hit"><rect x="233.8" y="20" width="59.3" height="246" fill="transparent"/><path d="M245.1,266 L245.1,88.0 Q245.1,84.0 249.1,84.0 L277.8,84.0 Q281.8,84.0 281.8,88.0 L281.8,266 Z" class="bar"/><title>2028: NOI $1,479,643</title></g>
+<text x="263.5" y="288" class="tick" text-anchor="middle">2028</text>
+<g class="hit"><rect x="293.1" y="20" width="59.3" height="246" fill="transparent"/><path d="M304.4,266 L304.4,82.2 Q304.4,78.2 308.4,78.2 L337.1,78.2 Q341.1,78.2 341.1,82.2 L341.1,266 Z" class="bar"/><title>2029: NOI $1,526,519</title></g>
+<text x="322.7" y="288" class="tick" text-anchor="middle">2029</text>
+<g class="hit"><rect x="352.4" y="20" width="59.3" height="246" fill="transparent"/><path d="M363.6,266 L363.6,150.0 Q363.6,146.0 367.6,146.0 L396.4,146.0 Q400.4,146.0 400.4,150.0 L400.4,266 Z" class="bar dip"/><title>2030: NOI $975,720</title></g>
+<text x="382.0" y="288" class="tick" text-anchor="middle">2030</text>
+<g class="hit"><rect x="411.6" y="20" width="59.3" height="246" fill="transparent"/><path d="M422.9,266 L422.9,70.1 Q422.9,66.1 426.9,66.1 L455.6,66.1 Q459.6,66.1 459.6,70.1 L459.6,266 Z" class="bar"/><title>2031: NOI $1,624,798</title></g>
+<text x="441.3" y="288" class="tick" text-anchor="middle">2031</text>
+<g class="hit"><rect x="470.9" y="20" width="59.3" height="246" fill="transparent"/><path d="M482.2,266 L482.2,63.8 Q482.2,59.8 486.2,59.8 L514.9,59.8 Q518.9,59.8 518.9,63.8 L518.9,266 Z" class="bar"/><title>2032: NOI $1,676,298</title></g>
+<text x="500.5" y="288" class="tick" text-anchor="middle">2032</text>
+<g class="hit"><rect x="530.2" y="20" width="59.3" height="246" fill="transparent"/><path d="M541.4,266 L541.4,57.3 Q541.4,53.3 545.4,53.3 L574.2,53.3 Q578.2,53.3 578.2,57.3 L578.2,266 Z" class="bar"/><title>2033: NOI $1,729,440</title></g>
+<text x="559.8" y="288" class="tick" text-anchor="middle">2033</text>
+<g class="hit"><rect x="589.5" y="20" width="59.3" height="246" fill="transparent"/><path d="M600.7,266 L600.7,50.5 Q600.7,46.5 604.7,46.5 L633.5,46.5 Q637.5,46.5 637.5,50.5 L637.5,266 Z" class="bar"/><title>2034: NOI $1,784,277</title></g>
+<text x="619.1" y="288" class="tick" text-anchor="middle">2034</text>
+<g class="hit"><rect x="648.7" y="20" width="59.3" height="246" fill="transparent"/><path d="M660.0,266 L660.0,43.6 Q660.0,39.6 664.0,39.6 L692.7,39.6 Q696.7,39.6 696.7,43.6 L696.7,266 Z" class="bar"/><title>2035: NOI $1,840,861</title></g>
+<text x="678.4" y="288" class="tick" text-anchor="middle">2035</text>
+<text x="382.0" y="138.0" class="note" text-anchor="middle">Retailer space vacant</text>
+</svg>
+<figcaption>NOI grows from $1,347,520 in 2025 to $1,840,861 in 2035. The 2030 dip is the year the high-end retailer's space is vacant: the property loses that tenant's rent and still pays the space's operating expenses. Hover over a bar for its exact value.</figcaption>
+</figure>
+
+<h3>11-year cash flow forecast</h3>
+<p class="scroll-hint">Swipe the table sideways to see every year.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">$ thousands</th><th>2025</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>2031</th><th>2032</th><th>2033</th><th>2034</th><th>2035</th></tr></thead><tbody><tr class=""><th scope="row">Base rent</th><td>1,560</td><td>1,609</td><td>1,660</td><td>1,712</td><td>1,766</td><td>1,358</td><td>1,879</td><td>1,938</td><td>1,999</td><td>2,062</td><td>2,127</td></tr><tr class=""><th scope="row">Expense reimbursements</th><td>1,700</td><td>1,751</td><td>1,804</td><td>1,858</td><td>1,913</td><td>1,774</td><td>2,030</td><td>2,091</td><td>2,154</td><td>2,218</td><td>2,285</td></tr><tr class="strong"><th scope="row">Gross rental income</th><td>3,260</td><td>3,360</td><td>3,463</td><td>3,570</td><td>3,679</td><td>3,132</td><td>3,909</td><td>4,029</td><td>4,153</td><td>4,280</td><td>4,412</td></tr><tr class=""><th scope="row">Less: vacancy</th><td>(52)</td><td>(54)</td><td>(55)</td><td>(57)</td><td>(59)</td><td>(27)</td><td>(62)</td><td>(64)</td><td>(66)</td><td>(68)</td><td>(70)</td></tr><tr class=""><th scope="row">Less: credit loss</th><td>(21)</td><td>(21)</td><td>(22)</td><td>(23)</td><td>(23)</td><td>(11)</td><td>(25)</td><td>(26)</td><td>(26)</td><td>(27)</td><td>(28)</td></tr><tr class="strong"><th scope="row">Effective gross income</th><td>3,187</td><td>3,285</td><td>3,386</td><td>3,490</td><td>3,597</td><td>3,093</td><td>3,822</td><td>3,939</td><td>4,060</td><td>4,185</td><td>4,314</td></tr><tr class=""><th scope="row">Management fee</th><td>(80)</td><td>(82)</td><td>(85)</td><td>(87)</td><td>(90)</td><td>(77)</td><td>(96)</td><td>(98)</td><td>(102)</td><td>(105)</td><td>(108)</td></tr><tr class=""><th scope="row">Operating expenses</th><td>(1,700)</td><td>(1,751)</td><td>(1,804)</td><td>(1,858)</td><td>(1,913)</td><td>(1,971)</td><td>(2,030)</td><td>(2,091)</td><td>(2,154)</td><td>(2,218)</td><td>(2,285)</td></tr><tr class=""><th scope="row">Replacement reserve</th><td>(60)</td><td>(62)</td><td>(64)</td><td>(66)</td><td>(68)</td><td>(70)</td><td>(72)</td><td>(74)</td><td>(76)</td><td>(78)</td><td>(81)</td></tr><tr class="strong"><th scope="row">Total operating expenses</th><td>(1,840)</td><td>(1,895)</td><td>(1,952)</td><td>(2,010)</td><td>(2,071)</td><td>(2,118)</td><td>(2,197)</td><td>(2,263)</td><td>(2,331)</td><td>(2,401)</td><td>(2,473)</td></tr><tr class="strong"><th scope="row">Net operating income</th><td>1,348</td><td>1,390</td><td>1,434</td><td>1,480</td><td>1,527</td><td>976</td><td>1,625</td><td>1,676</td><td>1,729</td><td>1,784</td><td>1,841</td></tr><tr class=""><th scope="row">Tenant improvements</th><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>(300)</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr class=""><th scope="row">Leasing commissions</th><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>(329)</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr class="strong"><th scope="row">Unlevered cash flow</th><td>1,348</td><td>1,390</td><td>1,434</td><td>1,480</td><td>1,527</td><td>976</td><td>996</td><td>1,676</td><td>1,729</td><td>1,784</td><td>1,841</td></tr></tbody></table></div>
+<p style="font-size:.85rem;color:var(--ink2)">Expenses and capital costs are shown in parentheses. Figures are rounded to the nearest thousand.</p>
+
+<h2>Valuation</h2>
+<p>The value of the property today is the present value of what an owner collects over a 10-year hold: the annual unlevered cash flows plus the price the property could be sold for at the end.</p>
+<div class="formula">
+<strong>Step 1, residual value.</strong> 2035 NOI of $1,840,861 ÷ 7.0% cap rate = <strong>$26,298,018</strong>, received at the end of 2034.<br>
+<strong>Step 2, discounting.</strong> 2025–2034 unlevered cash flows plus the residual value, discounted at 10% = <strong>$18,814,358</strong>.
+</div>
+<p>Most of the value comes from the sale at the end of the hold. The residual value accounts for about 54% of the present value, so the result is especially sensitive to the exit cap rate. That's the assumption I would stress-test first in a real underwriting.</p>
+
+<h2>Percentage rent</h2>
+<p>Two leases include percentage rent: beyond base rent, the tenant pays a share of annual sales above a set threshold. Binny's pays 10% of sales over $1.2 million, and the high-end restaurant pays 15% of sales over $500,000. Using the tenants' reported sales for 2025–2029, then growing sales 4% a year through 2040, I projected what each tenant would owe.</p>
+<figure>
+<div class="legend"><span style="--c:var(--s1)">Binny's (10% over $1.2M)</span><span style="--c:var(--s2)">Restaurant (15% over $500K)</span></div>
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="prT">
+<title id="prT">Percentage rent by tenant, 2025 to 2040</title>
+<line x1="56" x2="600" y1="266.0" y2="266.0" class="grid"/>
+<text x="48" y="270.0" class="tick" text-anchor="end">$0K</text>
+<line x1="56" x2="600" y1="216.8" y2="216.8" class="grid"/>
+<text x="48" y="220.8" class="tick" text-anchor="end">$50K</text>
+<line x1="56" x2="600" y1="167.6" y2="167.6" class="grid"/>
+<text x="48" y="171.6" class="tick" text-anchor="end">$100K</text>
+<line x1="56" x2="600" y1="118.4" y2="118.4" class="grid"/>
+<text x="48" y="122.4" class="tick" text-anchor="end">$150K</text>
+<line x1="56" x2="600" y1="69.2" y2="69.2" class="grid"/>
+<text x="48" y="73.2" class="tick" text-anchor="end">$200K</text>
+<line x1="56" x2="600" y1="20.0" y2="20.0" class="grid"/>
+<text x="48" y="24.0" class="tick" text-anchor="end">$250K</text>
+<line x1="219.2" x2="219.2" y1="20" y2="266" class="divider"/>
+<text x="213.2" y="30" class="tick" text-anchor="end">Actual</text>
+<text x="225.2" y="30" class="tick">Projected</text>
+<text x="56.0" y="288" class="tick" text-anchor="middle">2025</text>
+<text x="164.8" y="288" class="tick" text-anchor="middle">2028</text>
+<text x="273.6" y="288" class="tick" text-anchor="middle">2031</text>
+<text x="382.4" y="288" class="tick" text-anchor="middle">2034</text>
+<text x="491.2" y="288" class="tick" text-anchor="middle">2037</text>
+<text x="600.0" y="288" class="tick" text-anchor="middle">2040</text>
+<polyline points="56.0,266.0 92.3,266.0 128.5,229.1 164.8,192.2 201.1,155.3 237.3,147.9 273.6,140.2 309.9,132.3 346.1,124.0 382.4,115.3 418.7,106.3 454.9,97.0 491.2,87.3 527.5,77.2 563.7,66.7 600.0,55.8" class="line s2"/>
+<g class="hit"><circle cx="56.0" cy="266.0" r="9" fill="transparent"/><circle cx="56.0" cy="266.0" r="4" class="dot s2"/><title>Restaurant (15%), 2025: sales $200,000, percentage rent $0</title></g>
+<g class="hit"><circle cx="92.3" cy="266.0" r="9" fill="transparent"/><circle cx="92.3" cy="266.0" r="4" class="dot s2"/><title>Restaurant (15%), 2026: sales $400,000, percentage rent $0</title></g>
+<g class="hit"><circle cx="128.5" cy="229.1" r="9" fill="transparent"/><circle cx="128.5" cy="229.1" r="4" class="dot s2"/><title>Restaurant (15%), 2027: sales $750,000, percentage rent $37,500</title></g>
+<g class="hit"><circle cx="164.8" cy="192.2" r="9" fill="transparent"/><circle cx="164.8" cy="192.2" r="4" class="dot s2"/><title>Restaurant (15%), 2028: sales $1,000,000, percentage rent $75,000</title></g>
+<g class="hit"><circle cx="201.1" cy="155.3" r="9" fill="transparent"/><circle cx="201.1" cy="155.3" r="4" class="dot s2"/><title>Restaurant (15%), 2029: sales $1,250,000, percentage rent $112,500</title></g>
+<g class="hit"><circle cx="237.3" cy="147.9" r="9" fill="transparent"/><circle cx="237.3" cy="147.9" r="4" class="dot s2"/><title>Restaurant (15%), 2030: sales $1,300,000, percentage rent $120,000</title></g>
+<g class="hit"><circle cx="273.6" cy="140.2" r="9" fill="transparent"/><circle cx="273.6" cy="140.2" r="4" class="dot s2"/><title>Restaurant (15%), 2031: sales $1,352,000, percentage rent $127,800</title></g>
+<g class="hit"><circle cx="309.9" cy="132.3" r="9" fill="transparent"/><circle cx="309.9" cy="132.3" r="4" class="dot s2"/><title>Restaurant (15%), 2032: sales $1,406,080, percentage rent $135,912</title></g>
+<g class="hit"><circle cx="346.1" cy="124.0" r="9" fill="transparent"/><circle cx="346.1" cy="124.0" r="4" class="dot s2"/><title>Restaurant (15%), 2033: sales $1,462,323, percentage rent $144,348</title></g>
+<g class="hit"><circle cx="382.4" cy="115.3" r="9" fill="transparent"/><circle cx="382.4" cy="115.3" r="4" class="dot s2"/><title>Restaurant (15%), 2034: sales $1,520,816, percentage rent $153,122</title></g>
+<g class="hit"><circle cx="418.7" cy="106.3" r="9" fill="transparent"/><circle cx="418.7" cy="106.3" r="4" class="dot s2"/><title>Restaurant (15%), 2035: sales $1,581,649, percentage rent $162,247</title></g>
+<g class="hit"><circle cx="454.9" cy="97.0" r="9" fill="transparent"/><circle cx="454.9" cy="97.0" r="4" class="dot s2"/><title>Restaurant (15%), 2036: sales $1,644,915, percentage rent $171,737</title></g>
+<g class="hit"><circle cx="491.2" cy="87.3" r="9" fill="transparent"/><circle cx="491.2" cy="87.3" r="4" class="dot s2"/><title>Restaurant (15%), 2037: sales $1,710,711, percentage rent $181,607</title></g>
+<g class="hit"><circle cx="527.5" cy="77.2" r="9" fill="transparent"/><circle cx="527.5" cy="77.2" r="4" class="dot s2"/><title>Restaurant (15%), 2038: sales $1,779,140, percentage rent $191,871</title></g>
+<g class="hit"><circle cx="563.7" cy="66.7" r="9" fill="transparent"/><circle cx="563.7" cy="66.7" r="4" class="dot s2"/><title>Restaurant (15%), 2039: sales $1,850,305, percentage rent $202,546</title></g>
+<g class="hit"><circle cx="600.0" cy="55.8" r="9" fill="transparent"/><circle cx="600.0" cy="55.8" r="4" class="dot s2"/><title>Restaurant (15%), 2040: sales $1,924,318, percentage rent $213,648</title></g>
+<text x="610.0" y="59.8" class="lab">Restaurant (15%)</text>
+<polyline points="56.0,266.0 92.3,266.0 128.5,248.8 164.8,236.5 201.1,221.7 237.3,215.2 273.6,208.5 309.9,201.4 346.1,194.1 382.4,186.5 418.7,178.6 454.9,170.4 491.2,161.9 527.5,153.0 563.7,143.7 600.0,134.1" class="line s1"/>
+<g class="hit"><circle cx="56.0" cy="266.0" r="9" fill="transparent"/><circle cx="56.0" cy="266.0" r="4" class="dot s1"/><title>Binny's (10%), 2025: sales $950,000, percentage rent $0</title></g>
+<g class="hit"><circle cx="92.3" cy="266.0" r="9" fill="transparent"/><circle cx="92.3" cy="266.0" r="4" class="dot s1"/><title>Binny's (10%), 2026: sales $1,150,000, percentage rent $0</title></g>
+<g class="hit"><circle cx="128.5" cy="248.8" r="9" fill="transparent"/><circle cx="128.5" cy="248.8" r="4" class="dot s1"/><title>Binny's (10%), 2027: sales $1,375,000, percentage rent $17,500</title></g>
+<g class="hit"><circle cx="164.8" cy="236.5" r="9" fill="transparent"/><circle cx="164.8" cy="236.5" r="4" class="dot s1"/><title>Binny's (10%), 2028: sales $1,500,000, percentage rent $30,000</title></g>
+<g class="hit"><circle cx="201.1" cy="221.7" r="9" fill="transparent"/><circle cx="201.1" cy="221.7" r="4" class="dot s1"/><title>Binny's (10%), 2029: sales $1,650,000, percentage rent $45,000</title></g>
+<g class="hit"><circle cx="237.3" cy="215.2" r="9" fill="transparent"/><circle cx="237.3" cy="215.2" r="4" class="dot s1"/><title>Binny's (10%), 2030: sales $1,716,000, percentage rent $51,600</title></g>
+<g class="hit"><circle cx="273.6" cy="208.5" r="9" fill="transparent"/><circle cx="273.6" cy="208.5" r="4" class="dot s1"/><title>Binny's (10%), 2031: sales $1,784,640, percentage rent $58,464</title></g>
+<g class="hit"><circle cx="309.9" cy="201.4" r="9" fill="transparent"/><circle cx="309.9" cy="201.4" r="4" class="dot s1"/><title>Binny's (10%), 2032: sales $1,856,026, percentage rent $65,603</title></g>
+<g class="hit"><circle cx="346.1" cy="194.1" r="9" fill="transparent"/><circle cx="346.1" cy="194.1" r="4" class="dot s1"/><title>Binny's (10%), 2033: sales $1,930,267, percentage rent $73,027</title></g>
+<g class="hit"><circle cx="382.4" cy="186.5" r="9" fill="transparent"/><circle cx="382.4" cy="186.5" r="4" class="dot s1"/><title>Binny's (10%), 2034: sales $2,007,477, percentage rent $80,748</title></g>
+<g class="hit"><circle cx="418.7" cy="178.6" r="9" fill="transparent"/><circle cx="418.7" cy="178.6" r="4" class="dot s1"/><title>Binny's (10%), 2035: sales $2,087,776, percentage rent $88,778</title></g>
+<g class="hit"><circle cx="454.9" cy="170.4" r="9" fill="transparent"/><circle cx="454.9" cy="170.4" r="4" class="dot s1"/><title>Binny's (10%), 2036: sales $2,171,287, percentage rent $97,129</title></g>
+<g class="hit"><circle cx="491.2" cy="161.9" r="9" fill="transparent"/><circle cx="491.2" cy="161.9" r="4" class="dot s1"/><title>Binny's (10%), 2037: sales $2,258,139, percentage rent $105,814</title></g>
+<g class="hit"><circle cx="527.5" cy="153.0" r="9" fill="transparent"/><circle cx="527.5" cy="153.0" r="4" class="dot s1"/><title>Binny's (10%), 2038: sales $2,348,464, percentage rent $114,846</title></g>
+<g class="hit"><circle cx="563.7" cy="143.7" r="9" fill="transparent"/><circle cx="563.7" cy="143.7" r="4" class="dot s1"/><title>Binny's (10%), 2039: sales $2,442,403, percentage rent $124,240</title></g>
+<g class="hit"><circle cx="600.0" cy="134.1" r="9" fill="transparent"/><circle cx="600.0" cy="134.1" r="4" class="dot s1"/><title>Binny's (10%), 2040: sales $2,540,099, percentage rent $134,010</title></g>
+<text x="610.0" y="138.1" class="lab">Binny's (10%)</text>
+</svg>
+<figcaption>Neither tenant cleared its threshold in 2025 or 2026. By 2029 the two together paid $157,500 a year in percentage rent, income the original forecast had not counted on. Hover over a point for that year's sales.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Year</th><th>Binny's sales</th><th>Binny's % rent</th><th>Restaurant sales</th><th>Restaurant % rent</th></tr></thead>
+<tbody><tr><th scope="row">2025</th><td>$950,000</td><td>$0</td><td>$200,000</td><td>$0</td></tr><tr><th scope="row">2026</th><td>$1,150,000</td><td>$0</td><td>$400,000</td><td>$0</td></tr><tr><th scope="row">2027</th><td>$1,375,000</td><td>$17,500</td><td>$750,000</td><td>$37,500</td></tr><tr><th scope="row">2028</th><td>$1,500,000</td><td>$30,000</td><td>$1,000,000</td><td>$75,000</td></tr><tr><th scope="row">2029</th><td>$1,650,000</td><td>$45,000</td><td>$1,250,000</td><td>$112,500</td></tr><tr><th scope="row">2030*</th><td>$1,716,000</td><td>$51,600</td><td>$1,300,000</td><td>$120,000</td></tr><tr><th scope="row">2031*</th><td>$1,784,640</td><td>$58,464</td><td>$1,352,000</td><td>$127,800</td></tr><tr><th scope="row">2032*</th><td>$1,856,026</td><td>$65,603</td><td>$1,406,080</td><td>$135,912</td></tr><tr><th scope="row">2033*</th><td>$1,930,267</td><td>$73,027</td><td>$1,462,323</td><td>$144,348</td></tr><tr><th scope="row">2034*</th><td>$2,007,477</td><td>$80,748</td><td>$1,520,816</td><td>$153,122</td></tr><tr><th scope="row">2035*</th><td>$2,087,776</td><td>$88,778</td><td>$1,581,649</td><td>$162,247</td></tr><tr><th scope="row">2036*</th><td>$2,171,287</td><td>$97,129</td><td>$1,644,915</td><td>$171,737</td></tr><tr><th scope="row">2037*</th><td>$2,258,139</td><td>$105,814</td><td>$1,710,711</td><td>$181,607</td></tr><tr><th scope="row">2038*</th><td>$2,348,464</td><td>$114,846</td><td>$1,779,140</td><td>$191,871</td></tr><tr><th scope="row">2039*</th><td>$2,442,403</td><td>$124,240</td><td>$1,850,305</td><td>$202,546</td></tr><tr><th scope="row">2040*</th><td>$2,540,099</td><td>$134,010</td><td>$1,924,318</td><td>$213,648</td></tr></tbody></table></div>
+<p style="font-size:.85rem;color:var(--ink2)">* Projected at 4% annual sales growth. 2025–2029 are reported sales.</p>
+
+<h2>What I learned</h2>
+<ul class="plain">
+  <li><strong>Lease-level modeling changes the answer.</strong> A blended growth rate would have missed the 2030 vacancy, which drops NOI to $975,720, and the 2031 re-leasing costs, which hold unlevered cash flow to $996,275 that year.</li>
+  <li><strong>Exit assumptions carry most of the weight.</strong> With most of the value arriving at sale, small changes in the cap rate move the valuation more than any single tenant does.</li>
+  <li><strong>Percentage rent is real upside.</strong> Reported sales showed two tenants paying more than the original forecast assumed, which is why the model had to be rebuilt in Part C.</li>
+</ul>
+
+<p class="credit">Case, lease terms and assumptions provided by the FIN 445 instructional team, Investment Simulation 4 (Spring 2025). The financial model and analysis on this page are my own work. Every figure on this page comes from that Excel model.</p>
+</main>
+<footer class="work-footer">
+  <span>YOUR NAME <span class="footer-divider">/</span> PORTFOLIO</span>
+  <span>MADE WITH CURIOSITY <span aria-hidden="true">✳</span></span>
+</footer>
+</div>
+</body>
+</html>

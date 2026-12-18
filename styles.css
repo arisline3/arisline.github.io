@@ -461,6 +461,17 @@ h2 span {
   flex-direction: column;
 }
 
+.work-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.work-card-link:hover .card-caption h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
 .work-art {
   position: relative;
   flex: 1;
